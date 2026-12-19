@@ -139,3 +139,13 @@ def test_assert_exists_pathchain_only(tmp_path):
     q = Path(tmp_path) / "missing.txt"
     with pytest.raises(AssertionError):
         q.assert_exists()
+
+
+def test_read_write_lines(tmp_path):
+
+    lines = "abc\ndef\nghi".splitlines()
+    p = Path(tmp_path) / "lines.txt"
+    q = p.write_lines(lines)
+    result = p.read_lines()
+    assert p == q
+    assert lines == result

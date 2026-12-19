@@ -1,13 +1,18 @@
 Changelog
 =========
 
+v1.3.*
+------
+* Implementing additional :py:meth:`pathchain.Path.read_lines` and :py:meth:`pathchain.Path.write_lines`.
+
+
 v1.2.*
 ------
-* Implementing :py:meth:`pathchain.Path.sglob`, same as  :py:meth:`pathchain.Path.glob` but returns a sorted list.
+* Implementing additional :py:meth:`pathchain.Path.sglob`, same as  :py:meth:`pathchain.Path.glob` but returns a sorted list.
 
 v1.1.*
 ------
-* Implementing :py:meth:`pathchain.Path.pipe` similar to the pipe mechanism of `pandas.DataFrame <https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.pipe.html>`_.
+* Implementing additional :py:meth:`pathchain.Path.pipe` similar to the pipe mechanism of `pandas.DataFrame <https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.pipe.html>`_.
 
 v1.0.*
 ------
@@ -25,6 +30,7 @@ Implementing a chainable replacement for :py:class:`python:pathlib.Path`
     * implement :py:meth:`pathchain.Path.unlink`
     * implement :py:meth:`pathchain.Path.write_text`
     * implement :py:meth:`pathchain.Path.write_bytes`
+    
 * implement additional method:
     * implement :py:meth:`pathchain.Path.assert_exists`
 

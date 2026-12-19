@@ -6,7 +6,7 @@ Implementation of the pathlib.Path object
 """
 
 from pathlib import Path as _Path
-from typing import Callable
+from typing import Callable, Self
 
 class Path(type(_Path())):
     """
@@ -14,7 +14,7 @@ class Path(type(_Path())):
     Can be used as a drop-in replacement 
     """
 
-    def mkdir(self, mode=0o777, parents=False, exist_ok=False):  # type: ignore
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False) -> Self:  # type: ignore
         """
         Create a new directory at this path and return self for chaining.
         Wraps :py:meth:`python:pathlib.Path.mkdir`.
@@ -22,7 +22,7 @@ class Path(type(_Path())):
         super().mkdir(mode=mode, parents=parents, exist_ok=exist_ok)
         return self
 
-    def rmdir(self):  # type: ignore
+    def rmdir(self) -> Self:  # type: ignore
         """
         Remove this directory and return self for chaining.
         Wraps :py:meth:`python:pathlib.Path.rmdir`.
@@ -30,7 +30,7 @@ class Path(type(_Path())):
         super().rmdir()
         return self
 
-    def chmod(self, mode):  # type: ignore
+    def chmod(self, mode) -> Self:  # type: ignore
         """
         Change the mode of this path and return self for chaining.
         Wraps :py:meth:`python:pathlib.Path.chmod`.
@@ -38,7 +38,7 @@ class Path(type(_Path())):
         super().chmod(mode)
         return self
 
-    def touch(self, mode=0o666, exist_ok=True):  # type: ignore
+    def touch(self, mode=0o666, exist_ok=True) -> Self:  # type: ignore
         """
         Create a new file at this path (if it does not exist) and return self for chaining.
         Wraps :py:meth:`python:pathlib.Path.touch`.
@@ -46,7 +46,7 @@ class Path(type(_Path())):
         super().touch(mode=mode, exist_ok=exist_ok)
         return self
 
-    def rename(self, target):  # type: ignore
+    def rename(self, target) -> "Path":  # type: ignore
         """
         Rename this path to the given target and return a new Path instance.
         Wraps :py:meth:`python:pathlib.Path.rename`.
@@ -54,7 +54,7 @@ class Path(type(_Path())):
         new_path = super().rename(target)
         return self.__class__(new_path)
 
-    def replace(self, target):  # type: ignore
+    def replace(self, target) -> "Path":  # type: ignore
         """
         Rename this path to the given target, overwriting if necessary, and return a new Path instance.
         Wraps :py:meth:`python:pathlib.Path.replace`.
@@ -62,7 +62,7 @@ class Path(type(_Path())):
         new_path = super().replace(target)
         return self.__class__(new_path)
 
-    def symlink_to(self, target, target_is_directory=False):  # type: ignore
+    def symlink_to(self, target, target_is_directory=False) -> Self:  # type: ignore
         """
         Create a symbolic link pointing to the target and return self for chaining.
         Wraps :py:meth:`python:pathlib.Path.symlink_to`.
@@ -70,7 +70,7 @@ class Path(type(_Path())):
         super().symlink_to(target, target_is_directory=target_is_directory)
         return self
 
-    def hardlink_to(self, target):  # type: ignore
+    def hardlink_to(self, target) -> Self:  # type: ignore
         """
         Create a hard link pointing to the target and return self for chaining.
         Wraps :py:meth:`python:pathlib.Path.hardlink_to`.
@@ -78,7 +78,7 @@ class Path(type(_Path())):
         super().hardlink_to(target)
         return self
 
-    def unlink(self, missing_ok=False):  # type: ignore
+    def unlink(self, missing_ok=False) -> Self:  # type: ignore
         """
         Remove this file or symbolic link and return self for chaining.
         Wraps :py:meth:`python:pathlib.Path.unlink`.
@@ -86,7 +86,7 @@ class Path(type(_Path())):
         super().unlink(missing_ok=missing_ok)
         return self
 
-    def write_text(self, data, encoding=None, errors=None, newline=None):  # type: ignore
+    def write_text(self, data, encoding=None, errors=None, newline=None) -> Self:  # type: ignore
         """
         Write string data to this file and return self for chaining.
         Wraps :py:meth:`python:pathlib.Path.write_text`.
@@ -97,7 +97,7 @@ class Path(type(_Path())):
         super().write_text(data, encoding=encoding, errors=errors, newline=newline)
         return self
 
-    def write_bytes(self, data):  # type: ignore
+    def write_bytes(self, data) -> Self:  # type: ignore
         """
         Write bytes to this file and return self for chaining.
         Wraps :py:meth:`python:pathlib.Path.write_bytes`.
@@ -108,7 +108,7 @@ class Path(type(_Path())):
         super().write_bytes(data)
         return self
 
-    def assert_exists(self):
+    def assert_exists(self) -> Self:
         """
         Assert that this path exists and return self for chaining.
 
@@ -131,9 +131,18 @@ class Path(type(_Path())):
         """
         return func(self, *args, **kwargs)
     
-    def sglob(self, pattern: str, *, case_sensitive=None, recurse_symlinks=False):
+    def sglob(self, pattern: str, *, case_sensitive=None, recurse_symlinks=False) -> list["Path"]:
         """ An addition to self.glob, that returns a sorted list of the glob results.
         For documentation see :py:meth:`python:pathlib.Path.glob`.
         """
         return sorted(self.glob(pattern, case_sensitive=case_sensitive, recurse_symlinks=recurse_symlinks))
     
+
+    def read_lines(self, keep_ends: bool=False, **kwargs, ) -> list[str]:
+        """ Wraps :py:meth:`pathchain.Path.read_text` but split lines."""
+        return self.read_text(**kwargs).splitlines(keepends=keep_ends)
+
+    def write_lines(self, lines: list[str], **kwargs) -> Self:
+        """ Wraps :py:meth:`pathchain.Path.write_text` but joins lines."""
+        data = "\n".join(lines)
+        return self.write_text(data, **kwargs)
